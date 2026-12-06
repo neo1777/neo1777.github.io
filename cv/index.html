@@ -119,7 +119,7 @@ footer{margin-top:38px;padding-top:15px;border-top:1px solid var(--line);font-si
     <a href="https://github.com/neo1777">github.com/neo1777</a> ·
     <a href="https://neo1777.github.io">neo1777.github.io</a>
   </div>
-  <div class="stamp">Aggiornato il <b id="upd">5 dicembre 2026</b> · disponibile per una posizione full remote a tempo indeterminato · ogni affermazione forte ha un link alla sua prova</div>
+  <div class="stamp">Aggiornato il <b id="upd">6 dicembre 2026</b> · disponibile per una posizione full remote a tempo indeterminato · ogni affermazione sul codice pubblico ha un link alla sua prova</div>
 </header>
 
 <div class="tabs noprint" role="tablist">
@@ -203,7 +203,7 @@ footer{margin-top:38px;padding-top:15px;border-top:1px solid var(--line);font-si
     <h3>vps1777 — infrastruttura self-hosted in produzione, amministrata da me</h3>
     <p>Un gateway che espone servizi applicativi su un unico endpoint HTTPS pubblico, e che uso ogni giorno come infrastruttura di lavoro. Dal punto di vista sistemistico: Docker Compose su reti separate con il backend su rete interna non raggiungibile dall'esterno, container non-root con capability ridotte e filesystem in sola lettura, segreti fuori dalle variabili d'ambiente, rate limiting per IP sugli endpoint di autenticazione, healthcheck su ogni servizio, hardening dell'host automatizzato all'installazione. Aggiornamenti firmati e verificati fail-closed, con snapshot prima dell'update e rollback automatico se la nuova versione non torna in salute, anche in modalità non presidiata.</p>
     <p><b>Verificato, non dichiarato:</b> collaudo su macchina vergine del 27 agosto 2026 documentato end-to-end, con installazione da zero, HTTPS pubblico, riavvio e ripartenza dei servizi, e i rilievi emersi registrati in un findings file, incluso quello di una distribuzione risultata instabile con i volumi cifrati.</p>
-    <p class="ev">Prove: <a href="https://github.com/neo1777/vps1777">github.com/neo1777/vps1777</a> · <a href="https://github.com/neo1777/vps1777/blob/main/SECURITY.md">threat model e registro dei rilievi</a></p>
+    <p class="ev">Prove: <a href="https://github.com/neo1777/vps1777">github.com/neo1777/vps1777</a> · <a href="https://github.com/neo1777/vps1777/blob/main/SECURITY.md">threat model e registro dei rilievi</a> · <a href="https://github.com/neo1777/vps1777/blob/main/docs/COLLAUDO-VERGINE.md">il collaudo su macchina vergine</a></p>
   </div>
 
   <div class="card">
@@ -285,7 +285,7 @@ footer{margin-top:38px;padding-top:15px;border-top:1px solid var(--line);font-si
 <script>
 (function(){
   "use strict";
-  var UPDATED = "2026-12-05";      // <<< unica data da cambiare quando aggiorni il CV
+  var UPDATED = "2026-12-06";      // <<< unica data da cambiare quando aggiorni il CV
   var SOGLIA_GIORNI = 60;          // oltre questa soglia la pagina dichiara di essere vecchia
   var TITOLO_BASE = document.title;
   var SEP = '§§';        // marcatore interno: sopravvive al collasso degli spazi
