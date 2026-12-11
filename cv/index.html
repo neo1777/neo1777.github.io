@@ -602,7 +602,11 @@ footer{margin-top:38px;padding-top:15px;border-top:1px solid var(--line);font-si
           var t = l[j];
           // Anche lo spazio si scrive come testo: senza, chi estrae il testo dal PDF (un ATS,
           // pdftotext) deve indovinarlo dal vuoto, e alcuni attaccano le parole («P.IVAdalle», 11/12/2026).
-          testo(t.t, t.f, t.s, t.x, base, t.col);
+          // Lo spazio va in coda alla parola che lo precede, non in un blocco suo: un blocco per
+          // spazio raddoppiava il peso del PDF (11/12/2026).
+          if (t.t === ' ' && j > 0 && l[j-1].t !== ' ') continue;
+          var dopo = (j+1 < l.length && l[j+1].t === ' ') ? ' ' : '';
+          testo(t.t + dopo, t.f, t.s, t.x, base, t.col);
           if (t.href) cur.annots.push({x1:t.x, y1:base-1.6, x2:t.x+t.w, y2:base+t.s*0.76, u:t.href});
         }
       }
