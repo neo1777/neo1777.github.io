@@ -119,7 +119,7 @@ footer{margin-top:38px;padding-top:15px;border-top:1px solid var(--line);font-si
     <a href="https://github.com/neo1777">github.com/neo1777</a> ·
     <a href="https://neo1777.github.io">neo1777.github.io</a>
   </div>
-  <div class="stamp">Aggiornato il <b id="upd">8 dicembre 2026</b> · disponibile per una posizione full remote a tempo indeterminato · ogni affermazione sul codice pubblico ha un link alla sua prova</div>
+  <div class="stamp">Aggiornato il <b id="upd">11 dicembre 2026</b> · disponibile per una posizione full remote a tempo indeterminato · ogni affermazione sul codice pubblico ha un link alla sua prova</div>
 </header>
 
 <div class="tabs noprint" role="tablist">
@@ -284,7 +284,7 @@ footer{margin-top:38px;padding-top:15px;border-top:1px solid var(--line);font-si
 <script>
 (function(){
   "use strict";
-  var UPDATED = "2026-12-08";      // <<< unica data da cambiare quando aggiorni il CV
+  var UPDATED = "2026-12-11";      // <<< unica data da cambiare quando aggiorni il CV
   var SOGLIA_GIORNI = 60;          // oltre questa soglia la pagina dichiara di essere vecchia
   var TITOLO_BASE = document.title;
   var SEP = '§§';        // marcatore interno: sopravvive al collasso degli spazi
@@ -600,7 +600,9 @@ footer{margin-top:38px;padding-top:15px;border-top:1px solid var(--line);font-si
         var base = y + lead*0.24, l = righe[i];
         for (var j=0;j<l.length;j++){
           var t = l[j];
-          if (t.t !== ' ') testo(t.t, t.f, t.s, t.x, base, t.col);
+          // Anche lo spazio si scrive come testo: senza, chi estrae il testo dal PDF (un ATS,
+          // pdftotext) deve indovinarlo dal vuoto, e alcuni attaccano le parole («P.IVAdalle», 11/12/2026).
+          testo(t.t, t.f, t.s, t.x, base, t.col);
           if (t.href) cur.annots.push({x1:t.x, y1:base-1.6, x2:t.x+t.w, y2:base+t.s*0.76, u:t.href});
         }
       }
